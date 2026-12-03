@@ -150,8 +150,7 @@ h1{margin:0; font-family:var(--display); font-weight:900; font-size:clamp(2.4rem
   display:grid; grid-template-columns:auto 1fr; overflow:hidden;
   border:3px solid var(--edge); box-shadow:0 .5rem 0 var(--edge);
 }
-.r1{--accent:var(--a1)} .r2{--accent:var(--a2)} .r3{--accent:var(--a1)}
-.r3 .tag span{letter-spacing:.02em}
+.r1{--accent:var(--a1)} .r2{--accent:var(--a2)}
 .tag{
   background:var(--accent); color:var(--tagInk);
   display:flex; align-items:center; justify-content:center; padding:.8rem .5rem;
@@ -222,15 +221,6 @@ h1{margin:0; font-family:var(--display); font-weight:900; font-size:clamp(2.4rem
     </div>
   </section>
 
-  <section class="row r3" data-mode="up" data-target="2027-05-10T00:00:00+02:00" data-start="2026-05-10T00:00:00+02:00">
-    <div class="tag"><span>海翔+こよみ</span></div>
-    <div class="body">
-      <div class="meta"><h2>一緒に過ごした時間</h2><time datetime="2026-05-10">seit 10. Mai 2026</time></div>
-      <div class="board"></div>
-      <div class="track"><i></i></div>
-      <div class="foot"><span class="pct"></span><span class="total"></span></div>
-    </div>
-  </section>
 </main>
 
 <script>
@@ -278,7 +268,7 @@ const rows=[...document.querySelectorAll('.row')].map(el=>{
     const s=document.createElement('small'); s.textContent=label;
     g.append(d,s); board.append(g);
   });
-  return {el,cells,up:el.dataset.mode==='up',target:Date.parse(el.dataset.target),start:Date.parse(el.dataset.start),
+  return {el,cells,target:Date.parse(el.dataset.target),start:Date.parse(el.dataset.start),
           bar:el.querySelector('.track i'),pct:el.querySelector('.pct'),total:el.querySelector('.total'),done:false};
 });
 const fmt=new Intl.DateTimeFormat('de-AT',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',second:'2-digit'});
@@ -287,17 +277,6 @@ function tick(){
   const now=Date.now();
   nowEl.textContent=fmt.format(now);
   rows.forEach(r=>{
-    if(r.up){
-      const since=Math.max(0,now-r.start), s=Math.floor(since/1000);
-      const v={days:pad(Math.min(Math.floor(s/86400),999),3),hrs:pad(Math.floor(s/3600)%24,2),min:pad(Math.floor(s/60)%60,2),sec:pad(s%60,2)};
-      for(const k in v) r.cells[k].forEach((f,i)=>setFlap(f,v[k][i]));
-      const p=Math.max(0,Math.min(1,since/(r.target-r.start)));
-      r.bar.style.width=(p*100).toFixed(2)+'%';
-      const left=Math.ceil((r.target-now)/864e5);
-      r.pct.textContent=Math.floor(since/864e5)+'日目 · '+(p*100).toFixed(1)+' %';
-      r.total.textContent=left>0?'一周年まであと '+left+' 日':'一周年おめでとう！';
-      return;
-    }
     const diff=r.target-now;
     if(diff<=0){
       if(!r.done){r.done=true; r.el.classList.add('done'); r.el.querySelector('.board').textContent='今日！'; r.bar.style.width='100%'; r.pct.textContent='100 %'; r.total.textContent='';}
