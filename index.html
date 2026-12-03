@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>カウントダウン – マドリード & 東京</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Big+Shoulders+Display:wght@700;900&family=Nixie+One&family=Zen+Dots&family=Inter+Tight:wght@500;800&family=Anton&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* ---------- Basis-Tokens (Mexico 66) ---------- */
+:root{
+  --bg:#f2c230; --fg:#141414; --card:#f6efdc; --cardInk:#141414; --edge:#141414;
+  --board:#1b1b1b; --flap:#2a2a2a; --flapInk:#f6efdc; --label:#f2c230;
+  --a1:#d7332a; --a2:#1f4fa3; --tagInk:#f6efdc; --glow:none;
+  --display:"Big Shoulders Display",Impact,sans-serif,"Zen Kaku Gothic New"; --digit:"Big Shoulders Display",Impact,sans-serif,"Zen Kaku Gothic New";
+  --ui:"Michroma","Trebuchet MS",sans-serif,"Zen Kaku Gothic New"; --r:2rem;
+  --deco:repeating-radial-gradient(circle at 85% 10%,transparent 0 3.2vmax,#14141424 3.2vmax 3.35vmax);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){ --bg:#10151f; --fg:#ff8a3d; --card:#1c2331; --cardInk:#d6dde8; --edge:#2b3446; --board:#0a0d14; --flap:#161b26; --flapInk:#ff8a3d; --label:#8894a8; --a1:#ff8a3d; --a2:#5c6b84; --tagInk:#10151f; }
+}
+:root[data-theme="dark"]{ --bg:#10151f; --fg:#ff8a3d; --card:#1c2331; --cardInk:#d6dde8; --edge:#2b3446; --board:#0a0d14; --flap:#161b26; --flapInk:#ff8a3d; --label:#8894a8; --a1:#ff8a3d; --a2:#5c6b84; --tagInk:#10151f; }
+
+/* ---------- 10 Designs ---------- */
+:root[data-skin="mexico"]{
+  --bg:#f2c230; --fg:#141414; --card:#f6efdc; --cardInk:#141414; --edge:#141414;
+  --board:#1b1b1b; --flap:#2a2a2a; --flapInk:#f6efdc; --label:#f2c230;
+  --a1:#d7332a; --a2:#1f4fa3; --tagInk:#f6efdc; --glow:none;
+  --display:"Big Shoulders Display",Impact,sans-serif,"Zen Kaku Gothic New"; --digit:"Big Shoulders Display",Impact,sans-serif,"Zen Kaku Gothic New"; --ui:"Michroma",sans-serif,"Zen Kaku Gothic New"; --r:2rem;
+  --deco:repeating-radial-gradient(circle at 85% 10%,transparent 0 3.2vmax,#14141424 3.2vmax 3.35vmax);
+}
+:root[data-skin="tricolor"]{
+  --bg:#f4f2ec; --fg:#1f3a8a; --card:#ffffff; --cardInk:#1b1b1b; --edge:#1f3a8a;
+  --board:#1f3a8a; --flap:#2a4fb0; --flapInk:#ffffff; --label:#ffffff;
+  --a1:#c8202e; --a2:#1f3a8a; --tagInk:#ffffff; --glow:none;
+  --display:"Big Shoulders Display",Impact,sans-serif,"Zen Kaku Gothic New"; --digit:"Big Shoulders Display",Impact,sans-serif,"Zen Kaku Gothic New"; --ui:"Michroma",sans-serif,"Zen Kaku Gothic New"; --r:1.5rem;
+  --deco:linear-gradient(115deg,transparent 62%,#c8202e22 62% 66%,transparent 66% 70%,#1f3a8a1c 70% 74%,transparent 74%);
+}
+:root[data-skin="neon"]{
+  --bg:#120b2e; --fg:#ff4fd8; --card:#1c1245; --cardInk:#e9e4ff; --edge:#36e0ff;
+  --board:#0b0620; --flap:#1a0f3d; --flapInk:#36e0ff; --label:#ff4fd8;
+  --a1:#ff4fd8; --a2:#36e0ff; --tagInk:#120b2e; --glow:0 0 8px #36e0ffaa;
+  --display:"Zen Dots",sans-serif,"Zen Kaku Gothic New"; --digit:"Zen Dots",sans-serif,"Zen Kaku Gothic New"; --ui:"Michroma",sans-serif,"Zen Kaku Gothic New"; --r:1rem;
+  --deco:linear-gradient(transparent 60%,#120b2e00 60%),repeating-linear-gradient(90deg,#ff4fd81f 0 2px,transparent 2px 6vmax),repeating-linear-gradient(0deg,#36e0ff1a 0 2px,transparent 2px 6vmax);
+}
+:root[data-skin="spaceage"]{
+  --bg:#e8dcc4; --fg:#3b2314; --card:#f5ecd9; --cardInk:#3b2314; --edge:#3b2314;
+  --board:#3b2314; --flap:#4c2f1d; --flapInk:#f59e2b; --label:#f59e2b;
+  --a1:#e0681f; --a2:#8a9a3b; --tagInk:#f5ecd9; --glow:none;
+  --display:"Michroma",sans-serif,"Zen Kaku Gothic New"; --digit:"Big Shoulders Display",Impact,sans-serif,"Zen Kaku Gothic New"; --ui:"Michroma",sans-serif,"Zen Kaku Gothic New"; --r:3rem;
+  --deco:radial-gradient(circle at 90% 8%,#e0681f 0 14vmax,#f59e2b 14vmax 18vmax,#f59e2b55 18vmax 22vmax,transparent 22vmax);
+}
+:root[data-skin="matcha"]{
+  --bg:#7f9a55; --fg:#f3eedb; --card:#f3eedb; --cardInk:#26301a; --edge:#26301a;
+  --board:#26301a; --flap:#34402a; --flapInk:#e8e2c6; --label:#c9d98f;
+  --a1:#b5452f; --a2:#26301a; --tagInk:#f3eedb; --glow:none;
+  --display:"Zen Dots",sans-serif,"Zen Kaku Gothic New"; --digit:"Big Shoulders Display",Impact,sans-serif,"Zen Kaku Gothic New"; --ui:"Michroma",sans-serif,"Zen Kaku Gothic New"; --r:1.25rem;
+  --deco:repeating-radial-gradient(circle at 10% 100%,transparent 0 2.4vmax,#f3eedb22 2.4vmax 2.6vmax);
+}
+:root[data-skin="sakura"]{
+  --bg:#f6d6dc; --fg:#4a1f33; --card:#fff6f7; --cardInk:#4a1f33; --edge:#4a1f33;
+  --board:#4a1f33; --flap:#5c2940; --flapInk:#ffe3ea; --label:#f6a6b8;
+  --a1:#e0527a; --a2:#7a3b5c; --tagInk:#fff6f7; --glow:none;
+  --display:"Zen Dots",sans-serif,"Zen Kaku Gothic New"; --digit:"Big Shoulders Display",Impact,sans-serif,"Zen Kaku Gothic New"; --ui:"Michroma",sans-serif,"Zen Kaku Gothic New"; --r:2.5rem;
+  --deco:radial-gradient(#e0527a33 18%,transparent 19%) 0 0/3.2rem 3.2rem;
+}
+:root[data-skin="espana"]{
+  --bg:#aa151b; --fg:#f1bf00; --card:#f7ecd0; --cardInk:#3a0a0c; --edge:#f1bf00;
+  --board:#3a0a0c; --flap:#551417; --flapInk:#f1bf00; --label:#f1bf00;
+  --a1:#aa151b; --a2:#1a1a1a; --tagInk:#f1bf00; --glow:none;
+  --display:"Big Shoulders Display",Impact,sans-serif,"Zen Kaku Gothic New"; --digit:"Big Shoulders Display",Impact,sans-serif,"Zen Kaku Gothic New"; --ui:"Michroma",sans-serif,"Zen Kaku Gothic New"; --r:.75rem;
+  --deco:linear-gradient(180deg,transparent 30%,#f1bf0026 30% 70%,transparent 70%);
+}
+:root[data-skin="solari"]{
+  --bg:#f2f2f0; --fg:#111111; --card:#ffffff; --cardInk:#111111; --edge:#111111;
+  --board:#111111; --flap:#222222; --flapInk:#ffffff; --label:#ffffff;
+  --a1:#e30613; --a2:#111111; --tagInk:#ffffff; --glow:none;
+  --display:"Inter Tight",Helvetica,sans-serif,"Zen Kaku Gothic New"; --digit:"Inter Tight",Helvetica,sans-serif,"Zen Kaku Gothic New"; --ui:"Inter Tight",Helvetica,sans-serif,"Zen Kaku Gothic New"; --r:0;
+  --deco:none;
+}
+:root[data-skin="nixie"]{
+  --bg:#10151f; --fg:#ff8a3d; --card:#1c2331; --cardInk:#d6dde8; --edge:#2b3446;
+  --board:#0a0d14; --flap:#161b26; --flapInk:#ff8a3d; --label:#8894a8;
+  --a1:#ff8a3d; --a2:#5c6b84; --tagInk:#10151f; --glow:0 0 6px #ff8a3d,0 0 18px #ff5a1a88;
+  --display:"Nixie One",monospace,"Zen Kaku Gothic New"; --digit:"Nixie One",monospace,"Zen Kaku Gothic New"; --ui:"Michroma",sans-serif,"Zen Kaku Gothic New"; --r:1.25rem;
+  --deco:repeating-radial-gradient(circle at 85% 10%,transparent 0 3.2vmax,#ff8a3d14 3.2vmax 3.35vmax);
+}
+:root[data-skin="shinkansen"]{
+  --bg:#eef1f4; --fg:#0a2a66; --card:#ffffff; --cardInk:#0a2a66; --edge:#0a2a66;
+  --board:#0a2a66; --flap:#133a80; --flapInk:#ffffff; --label:#9fc3ff;
+  --a1:#0a2a66; --a2:#1b6fd1; --tagInk:#ffffff; --glow:none;
+  --display:"Michroma",sans-serif,"Zen Kaku Gothic New"; --digit:"Inter Tight",Helvetica,sans-serif,"Zen Kaku Gothic New"; --ui:"Michroma",sans-serif,"Zen Kaku Gothic New"; --r:3rem;
+  --deco:linear-gradient(180deg,transparent 58%,#1b6fd1 58% 60%,transparent 60% 62%,#0a2a66 62% 66%,transparent 66%);
+}
+
+
+:root[data-skin="rain"]{
+  --bg:#0c0f13; --fg:#e8eef4; --card:#151a21; --cardInk:#dfe6ee; --edge:#3a4654;
+  --board:#07090c; --flap:#161c24; --flapInk:#f2f6fa; --label:#7fa6c4;
+  --a1:#b3121d; --a2:#3d5f7a; --tagInk:#f2f6fa; --glow:0 0 6px #7fa6c444;
+  --display:"Anton",Impact,sans-serif,"Zen Kaku Gothic New"; --digit:"Anton",Impact,sans-serif,"Zen Kaku Gothic New"; --ui:"Inter Tight",Helvetica,sans-serif,"Zen Kaku Gothic New"; --r:.25rem;
+  --deco:linear-gradient(180deg,#0c0f1300,#7fa6c412);
+}
+/* Regen + Blitz nur im Rain-Design */
+:root[data-skin="rain"] body::after{
+  content:""; position:fixed; inset:-20% 0 0 0; pointer-events:none; z-index:0;
+  background:
+    repeating-linear-gradient(100deg,transparent 0 22px,#cfe0ee1c 22px 23px,transparent 23px 61px),
+    repeating-linear-gradient(97deg,transparent 0 37px,#cfe0ee12 37px 38px,transparent 38px 90px);
+  animation:rain .45s linear infinite; will-change:transform; contain:strict;
+}
+@keyframes rain{from{transform:translate3d(0,-60px,0)}to{transform:translate3d(-10px,0,0)}}
+:root[data-skin="rain"] h1{letter-spacing:.02em; text-transform:none}
+:root[data-skin="rain"] .row{box-shadow:0 0 0 1px #000, 0 18px 40px #000a}
+:root[data-skin="rain"] .tag{letter-spacing:.2em}
+@media (prefers-reduced-motion:reduce){ :root[data-skin="rain"] body::after{animation:none} }
+
+/* ---------- Layout ---------- */
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px); height:100%}
+body{
+  margin:0; min-height:100%; background:var(--bg); color:var(--fg);
+  font-family:var(--ui); line-height:1.45; overflow-x:hidden; position:relative;
+  transition:background-color .4s;
+}
+body::before{content:""; position:fixed; inset:0; background:var(--deco); pointer-events:none; z-index:0}
+main{position:relative; z-index:1; max-width:46rem; margin:0 auto; padding:clamp(1rem,4vw,2.5rem) clamp(.75rem,3vw,1.5rem) 2rem; display:grid; gap:clamp(1rem,2.5vw,1.5rem)}
+
+header{display:flex; justify-content:space-between; align-items:end; gap:1rem; flex-wrap:wrap}
+h1{margin:0; font-family:var(--display); font-weight:900; font-size:clamp(2.4rem,7vw,4.5rem); line-height:.9}
+.side{display:grid; justify-items:end; gap:.75rem; text-align:right}
+.clock{font-size:.8rem}
+.clock b{display:block; font-family:var(--digit); font-size:clamp(1.3rem,3vw,1.8rem); font-variant-numeric:tabular-nums; line-height:1.1; text-shadow:var(--glow)}
+
+.skin{
+  font:inherit; font-size:.8rem; cursor:pointer; color:var(--bg); background:var(--fg);
+  border:2px solid var(--fg); border-radius:calc(var(--r) + 1rem); padding:.6rem 1.1rem;
+  display:inline-flex; gap:.6rem; align-items:center;
+}
+.skin:hover{filter:brightness(1.1)}
+.skin:focus-visible{outline:3px solid var(--a1); outline-offset:3px}
+.skin .n{opacity:.7; font-variant-numeric:tabular-nums}
+
+.row{
+  background:var(--card); color:var(--cardInk); border-radius:var(--r);
+  display:grid; grid-template-columns:auto 1fr; overflow:hidden;
+  border:3px solid var(--edge); box-shadow:0 .5rem 0 var(--edge);
+}
+.r1{--accent:var(--a1)} .r2{--accent:var(--a2)}
+.tag{
+  background:var(--accent); color:var(--tagInk);
+  display:flex; align-items:center; justify-content:center; padding:.8rem .5rem;
+  font-family:var(--display); font-weight:900; font-size:clamp(1rem,2.2vw,1.35rem); letter-spacing:.08em;
+}
+.tag span{writing-mode:vertical-rl; line-height:1}
+.body{padding:clamp(.8rem,2.2vw,1.2rem); display:grid; gap:.75rem; min-width:0}
+.meta{display:flex; justify-content:space-between; align-items:baseline; gap:.5rem 1rem; flex-wrap:wrap}
+.meta h2{margin:0; font-size:clamp(.9rem,1.8vw,1.05rem); font-weight:400}
+.meta time{font-size:.8rem; opacity:.7}
+
+/* Split-Flap */
+.board{background:var(--board); border-radius:calc(var(--r)*.5); padding:clamp(.6rem,2vw,1rem); display:flex; justify-content:center; gap:clamp(.4rem,1.6vw,1rem); overflow-x:auto}
+.grp{display:grid; justify-items:center; gap:.4rem}
+.grp small{color:var(--label); font-size:clamp(.55rem,1.3vw,.7rem)}
+.digits{display:flex; gap:3px}
+.flap{
+  --h:clamp(2.4rem,6.5vw,3.8rem);
+  position:relative; width:calc(var(--h)*.66); height:var(--h); perspective:300px; isolation:isolate; contain:layout paint;
+  font-family:var(--digit); font-weight:700; font-size:calc(var(--h)*.72); color:var(--flapInk);
+}
+.flap .half,.flap .leaf{position:absolute; left:0; right:0; height:50%; overflow:hidden; background:var(--flap)}
+.flap .top,.flap .leaf{top:0; border-radius:.35rem .35rem 0 0}
+.flap .bot{bottom:0; border-radius:0 0 .35rem .35rem; background:color-mix(in srgb,var(--flap) 88%,#000)}
+.flap span{position:absolute; left:0; right:0; height:200%; display:grid; place-items:center; line-height:1; text-shadow:var(--glow)}
+.flap .bot span{top:-100%}
+.flap::after{content:""; position:absolute; left:0; right:0; top:50%; height:2px; margin-top:-1px; background:var(--board); z-index:3}
+.flap .leaf{transform-origin:bottom; z-index:2; backface-visibility:hidden; visibility:hidden}
+.flap .leaf.go{visibility:visible; animation:flip .28s ease-in forwards}
+@keyframes flip{from{transform:rotateX(0)}to{transform:rotateX(-90deg); filter:brightness(.5)}}
+
+.track{height:.7rem; border-radius:1rem; border:2px solid currentColor; position:relative; overflow:hidden}
+.track i{position:absolute; inset:0 auto 0 0; width:0; background:var(--accent); border-radius:1rem}
+.foot{display:flex; justify-content:space-between; font-size:.75rem; opacity:.8; flex-wrap:wrap; gap:.5rem}
+.done .board{font-family:var(--display); font-weight:900; font-size:clamp(2rem,7vw,4rem); color:var(--flapInk); padding:1.5rem}
+
+@media (max-width:30rem){ .flap{--h:2.2rem} .board{gap:.35rem} }
+@media (prefers-reduced-motion:reduce){ .flap .leaf.go{animation:none; visibility:hidden} body{transition:none} }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>もうすぐ。</h1>
+    <div class="side">
+      <div class="clock">マドリードの現在時刻<b id="now">--:--:--</b></div>
+      <button class="skin" id="skinBtn" type="button" aria-live="polite">デザイン切替 <span class="n" id="skinName"></span></button>
+    </div>
+  </header>
+
+  <section class="row r1" data-target="2026-12-25T00:00:00+01:00" data-start="2026-09-25T00:00:00+02:00">
+    <div class="tag"><span>マドリード</span></div>
+    <div class="body">
+      <div class="meta"><h2>Koyomiがスペインに来る</h2><time datetime="2026-12-25">25. Dezember 2026</time></div>
+      <div class="board"></div>
+      <div class="track"><i></i></div>
+      <div class="foot"><span class="pct"></span><span class="total"></span></div>
+    </div>
+  </section>
+
+  <section class="row r2" data-target="2027-02-02T00:00:00+01:00" data-start="2026-09-25T00:00:00+02:00">
+    <div class="tag"><span>東京</span></div>
+    <div class="body">
+      <div class="meta"><h2>日本へ出発</h2><time datetime="2027-02-02">2. Februar 2027</time></div>
+      <div class="board"></div>
+      <div class="track"><i></i></div>
+      <div class="foot"><span class="pct"></span><span class="total"></span></div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ---------- Design-Wechsel ---------- */
+const skins=[
+  ['mexico','Mexico 66'],['tricolor','Tricolor'],['neon','Tokyo Neon'],['spaceage','Space Age'],['matcha','Matcha'],
+  ['sakura','Sakura'],['espana','España'],['solari','Solari'],['nixie','Nixie'],['shinkansen','Shinkansen'],['rain','Rain']
+];
+const root=document.documentElement, nameEl=document.getElementById('skinName');
+let idx=0;
+try{const s=localStorage.getItem('countdown-skin'); const i=skins.findIndex(x=>x[0]===s); if(i>=0) idx=i; else if(matchMedia('(prefers-color-scheme: dark)').matches) idx=8;}catch(e){}
+function applySkin(){
+  root.dataset.skin=skins[idx][0];
+  nameEl.textContent=`${idx+1}/${skins.length} · ${skins[idx][1]}`;
+  try{localStorage.setItem('countdown-skin',skins[idx][0])}catch(e){}
+}
+document.getElementById('skinBtn').addEventListener('click',()=>{idx=(idx+1)%skins.length; applySkin();});
+applySkin();
+
+/* ---------- Split-Flap ---------- */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const layout=[['days',3,'日'],['hrs',2,'時間'],['min',2,'分'],['sec',2,'秒']];
+const pad=(n,l)=>String(n).padStart(l,'0');
+function makeFlap(){
+  const f=document.createElement('div'); f.className='flap';
+  f.innerHTML='<div class="half top"><span>0</span></div><div class="half bot"><span>0</span></div><div class="leaf"><span>0</span></div>';
+  f._v='0'; f._top=f.querySelector('.top span'); f._bot=f.querySelector('.bot span');
+  f._leaf=f.querySelector('.leaf'); f._leafS=f._leaf.querySelector('span');
+  return f;
+}
+function setFlap(f,v){
+  if(f._v===v) return;
+  const old=f._v; f._v=v;
+  if(reduce){f._top.textContent=v; f._bot.textContent=v; return;}
+  f._leafS.textContent=old; f._top.textContent=v;
+  f._leaf.classList.remove('go'); void f._leaf.offsetWidth; f._leaf.classList.add('go');
+  clearTimeout(f._t); f._t=setTimeout(()=>{f._bot.textContent=v},140);
+}
+const rows=[...document.querySelectorAll('.row')].map(el=>{
+  const board=el.querySelector('.board'); const cells={};
+  layout.forEach(([k,len,label])=>{
+    const g=document.createElement('div'); g.className='grp';
+    const d=document.createElement('div'); d.className='digits';
+    cells[k]=Array.from({length:len},()=>{const f=makeFlap(); d.append(f); return f;});
+    const s=document.createElement('small'); s.textContent=label;
+    g.append(d,s); board.append(g);
+  });
+  return {el,cells,target:Date.parse(el.dataset.target),start:Date.parse(el.dataset.start),
+          bar:el.querySelector('.track i'),pct:el.querySelector('.pct'),total:el.querySelector('.total'),done:false};
+});
+const fmt=new Intl.DateTimeFormat('de-AT',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const nowEl=document.getElementById('now');
+function tick(){
+  const now=Date.now();
+  nowEl.textContent=fmt.format(now);
+  rows.forEach(r=>{
+    const diff=r.target-now;
+    if(diff<=0){
+      if(!r.done){r.done=true; r.el.classList.add('done'); r.el.querySelector('.board').textContent='今日！'; r.bar.style.width='100%'; r.pct.textContent='100 %'; r.total.textContent='';}
+      return;
+    }
+    const s=Math.floor(diff/1000);
+    const v={days:pad(Math.min(Math.floor(s/86400),999),3),hrs:pad(Math.floor(s/3600)%24,2),min:pad(Math.floor(s/60)%60,2),sec:pad(s%60,2)};
+    for(const k in v) r.cells[k].forEach((f,i)=>setFlap(f,v[k][i]));
+    const p=Math.max(0,Math.min(1,(now-r.start)/(r.target-r.start)));
+    r.bar.style.width=(p*100).toFixed(2)+'%';
+    r.pct.textContent=(p*100).toFixed(1)+' % 経過';
+    r.total.textContent=s.toLocaleString('ja-JP')+' 秒';
+  });
+  setTimeout(tick,1000-(Date.now()%1000)+5);
+}
+tick();
+</script>
+</body>
+</html>
